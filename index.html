@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Amor, Ariane ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff7eb3,#ff758c,#7aa2ff);
+overflow-x:hidden;
+color:white;
+}
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-2;
+background:black;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:4rem;
+text-shadow:0 0 20px rgba(255,255,255,.8);
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:10px;
+}
+
+.heart{
+font-size:5rem;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.2);}
+}
+
+section{
+padding:80px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+font-size:2.5rem;
+}
+
+.card{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:20px;
+}
+
+#contador{
+font-size:1.8rem;
+text-align:center;
+font-weight:bold;
+}
+
+.timeline{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.event{
+padding:20px;
+border-left:4px solid white;
+background:rgba(255,255,255,.1);
+border-radius:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.love-btn{
+display:block;
+margin:30px auto;
+padding:15px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:1rem;
+font-weight:bold;
+background:white;
+color:#ff4d6d;
+}
+
+footer{
+padding:40px;
+text-align:center;
+}
+
+.floating-heart{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:rise linear forwards;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="hero">
+<div class="heart">❤️</div>
+
+<h1>Ariane Ferreira De Jesus</h1>
+
+<p>
+Eu te amo mais que ontem e menos que amanhã.
+</p>
+
+</div>
+
+<section>
+
+<h2>⏳ Nosso Tempo Juntos</h2>
+
+<div class="card">
+<div id="contador"></div>
+</div>
+
+</section>
+
+<section>
+
+<h2>📖 Nossa História</h2>
+
+<div class="timeline">
+
+<div class="event">
+<h3>✨ Como tudo começou</h3>
+<p>
+Nos conhecemos no "Dia Que Tá Dando Biz".
+Você disse que estava ganhando muito biz e eu falei que ganharia mais por ser veterano.
+Quem diria que aquela conversa viraria uma história tão especial.
+</p>
+</div>
+
+<div class="event">
+<h3>🎂 Seu aniversário especial</h3>
+<p>
+Um dos momentos mais marcantes foi quando você preparou tudo para comemorar meu aniversário na sua casa.
+Foi um gesto simples, mas que mostrou o tamanho do seu carinho.
+</p>
+</div>
+
+<div class="event">
+<h3>❤️ Pedido de namoro</h3>
+<p>
+Foi o momento em que deixamos de ser apenas duas pessoas se conhecendo e começamos oficialmente nossa história juntos.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📸 Nossos Momentos</h2>
+
+<div class="gallery">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+
+</div>
+
+</section>
+
+<section>
+
+<h2>💌 Uma Carta Para Meu Amor</h2>
+
+<div class="card">
+
+<p>
+
+Ariane,
+
+eu não sou a pessoa mais romântica do mundo, e você sabe disso.
+
+Mas desde que você entrou na minha vida, eu comecei a entender que amar alguém também é demonstrar, agradecer e valorizar cada momento.
+
+Você se tornou meu chocolatinho, meu calanguinho do deserto, minha mamolada e meu bombonzinho.
+
+Talvez eu não encontre sempre as palavras perfeitas, mas quero melhorar todos os dias porque você merece isso.
+
+Obrigado pelos momentos, pelas risadas, pelo carinho e por fazer parte da minha vida.
+
+Eu amo cada detalhe da nossa história.
+
+E se hoje eu te amo muito...
+
+amanhã vou te amar ainda mais.
+
+❤️
+
+</p>
+
+</div>
+
+<button class="love-btn" onclick="surpresa()">
+Clique aqui ❤️
+</button>
+
+</section>
+
+
+
+</footer>
+
+<script>
+
+const inicio = new Date("2026-05-15T00:00:00");
+
+function atualizar(){
+
+const agora = new Date();
+const diff = agora - inicio;
+
+const dias = Math.floor(diff/(1000*60*60*24));
+const horas = Math.floor((diff/(1000*60*60))%24);
+const minutos = Math.floor((diff/(1000*60))%60);
+const segundos = Math.floor((diff/1000)%60);
+
+document.getElementById("contador").innerHTML =
+`${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos ❤️`;
+
+}
+
+setInterval(atualizar,1000);
+atualizar();
+
+const mensagens = [
+
+"Eu sou seu chocolatinho 🍫",
+"Você é meu bombonzinho 🍬",
+"Você é minha mamolada ❤️",
+"Eu sou seu calanguinho do deserto 🦎",
+
+
+];
+
+function surpresa(){
+
+const msg =
+mensagens[Math.floor(Math.random()*mensagens.length)];
+
+alert(msg);
+
+}
+
+setInterval(()=>{
+
+const heart = document.createElement("div");
+
+heart.innerHTML="❤️";
+heart.classList.add("floating-heart");
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(Math.random()*4+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},400);
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const stars=[];
+
+for(let i=0;i<200;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(s=>{
+
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Amor, Ariane ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff7eb3,#ff758c,#7aa2ff);
+overflow-x:hidden;
+color:white;
+}
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-2;
+background:black;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:4rem;
+text-shadow:0 0 20px rgba(255,255,255,.8);
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:10px;
+}
+
+.heart{
+font-size:5rem;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.2);}
+}
+
+section{
+padding:80px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+font-size:2.5rem;
+}
+
+.card{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:20px;
+}
+
+#contador{
+font-size:1.8rem;
+text-align:center;
+font-weight:bold;
+}
+
+.timeline{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.event{
+padding:20px;
+border-left:4px solid white;
+background:rgba(255,255,255,.1);
+border-radius:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.love-btn{
+display:block;
+margin:30px auto;
+padding:15px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:1rem;
+font-weight:bold;
+background:white;
+color:#ff4d6d;
+}
+
+footer{
+padding:40px;
+text-align:center;
+}
+
+.floating-heart{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:rise linear forwards;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="hero">
+<div class="heart">❤️</div>
+
+<h1>Ariane Ferreira De Jesus</h1>
+
+<p>
+Eu te amo mais que ontem e menos que amanhã.
+</p>
+
+</div>
+
+<section>
+
+
+
+<div class="card">
+<div id="contador"></div>
+</div>
+
+</section>
+
+<section>
+
+<h2>📖 Nossa História</h2>
+
+<div class="timeline">
+
+<div class="event">
+<h3>✨ Como tudo começou</h3>
+<p>
+Nos conhecemos no "Diz Que Tá Dando Biz".
+Você disse que estava dando biz e eu falei que ganharia mais por ser veterano.
+Quem diria que aquela conversa viraria uma história tão especial.
+</p>
+</div>
+
+<div class="event">
+<h3>🎂 Seu aniversário especial</h3>
+<p>
+Um dos momentos mais marcantes foi quando você preparou tudo para comemorar meu aniversário na sua casa.
+Foi um gesto simples, mas que mostrou o tamanho do seu carinho.
+</p>
+</div>
+
+<div class="event">
+<h3>❤️ Pedido de namoro</h3>
+<p>
+Foi o momento em que deixamos de ser apenas duas pessoas se conhecendo e começamos oficialmente nossa história juntos.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+
+
+<div class="gallery">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+
+</div>
+
+</section>
+
+<section>
+
+<h2>💌 Uma Carta Para Meu Amor</h2>
+
+<div class="card">
+
+<p>
+
+Ariane,
+
+eu não sou a pessoa mais romântica do mundo, e você sabe disso.
+
+Mas desde que você entrou na minha vida, eu comecei a entender que amar alguém também é demonstrar, agradecer e valorizar cada momento.
+
+Você se tornou meu chocolatinho, meu calanguinho do deserto, minha mamolada e meu bombonzinho.
+
+Talvez eu não encontre sempre as palavras perfeitas, mas quero melhorar todos os dias porque você merece isso.
+
+Obrigado pelos momentos, pelas risadas, pelo carinho e por fazer parte da minha vida.
+
+Eu amo cada detalhe da nossa história.
+
+E se hoje eu te amo muito...
+
+amanhã vou te amar ainda mais.
+
+❤️
+
+</p>
+
+</div>
+
+<button class="love-btn" onclick="surpresa()">
+Clique aqui ❤️
+</button>
+
+</section>
+
+<footer>
+
+Feito com amor para Ariane Ferreira De Jesus ❤️
+
+</footer>
+
+<script>
+
+const inicio = new Date("2026-05-15T00:00:00");
+
+function atualizar(){
+
+const agora = new Date();
+const diff = agora - inicio;
+
+const dias = Math.floor(diff/(1000*60*60*24));
+const horas = Math.floor((diff/(1000*60*60))%24);
+const minutos = Math.floor((diff/(1000*60))%60);
+const segundos = Math.floor((diff/1000)%60);
+
+document.getElementById("contador").innerHTML =
+`${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos ❤️`;
+
+}
+
+setInterval(atualizar,1000);
+atualizar();
+
+const mensagens = [
+
+" Eu sou seu  chocolatinho 🍫",
+"Você é meu bombonzinho 🍬",
+"Você é minha mamolada ❤️",
+" Eu sou seu calanguinho do deserto 🦎",
+"Eu te amo mais que ontem e menos que amanhã ❤️"
+
+];
+
+function surpresa(){
+
+const msg =
+mensagens[Math.floor(Math.random()*mensagens.length)];
+
+alert(msg);
+
+}
+
+setInterval(()=>{
+
+const heart = document.createElement("div");
+
+heart.innerHTML="❤️";
+heart.classList.add("floating-heart");
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(Math.random()*4+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},400);
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const stars=[];
+
+for(let i=0;i<200;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(s=>{
+
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+<audio autoplay controls loop>
+    <source src="musica.mp3" type="audio/mpeg">
+
+</audio><button class="love-btn" onclick="tocarMusica()">
+ Nossa Música
+</body> 
+
+</html>
